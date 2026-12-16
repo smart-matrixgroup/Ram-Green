@@ -109,11 +109,10 @@ export function initSite() {
   }, { threshold: 0.6 });
   $$(".trust [data-count]").forEach((el) => countIO.observe(el));
 
-  /* ---------- hero: click the "7K+" card and the photo turns like a page to the next one ---------- */
+  /* ---------- hero: click the "7K+" card and the next photo opens out in a circle from the card ---------- */
   const bandStage = $("#bandStage"), pinZone = $("#pinZone"), thumb = $("#bgThumb");
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
-  const HERO_PHOTOS = ["/assets/hero.png", "/assets/services/residential.jpg", "/assets/services/commercial.jpg",
-    "/assets/services/battery-ev.jpg", "/assets/services/survey.jpg", "/assets/services/install.jpg", "/assets/services/monitoring.jpg"];
+  const HERO_PHOTOS = ["/assets/hero.png", "/assets/services/residential.jpg", "/assets/services/commercial.jpg"];
   const heroBg = $(".hero-bg"), bgSwitch = $("#bgSwitch");
   let heroIdx = 0, turning = false;
   const urlOf = (i) => `url("${HERO_PHOTOS[i]}")`;
@@ -121,32 +120,35 @@ export function initSite() {
   heroBg.style.setProperty("--bg", urlOf(0));
   pinZone.dataset.photo = 0;
   showThumb();
-  // load the photos in the background so each turn is instant
+  // load the photos in the background so each change is instant
   addEventListener("load", () => HERO_PHOTOS.slice(1).forEach((src) => { const im = new Image(); im.src = src; }), { once: true });
   bgSwitch.addEventListener("click", () => {
     if (turning) return;
-    const old = heroIdx;
     heroIdx = (heroIdx + 1) % HERO_PHOTOS.length;
     pinZone.dataset.photo = heroIdx;
     if (reduce) { heroBg.style.setProperty("--bg", urlOf(heroIdx)); showThumb(); return; }
     turning = true;
-    // the old photo becomes a page on top, the new photo goes underneath, then the page turns away
-    const page = document.createElement("div");
-    page.className = "hero-page";
-    page.style.setProperty("--img", urlOf(old));
-    const cs = getComputedStyle(heroBg);
-    page.style.backgroundPosition = cs.backgroundPosition.split(",")[0];
-    // match the photo underneath exactly: same slow zoom and same scroll shift
-    const m = cs.transform.match(/matrix\(([^,]+)/);
-    if (m) page.style.scale = m[1];
-    page.style.translate = cs.translate;
-    heroBg.after(page);
-    heroBg.style.setProperty("--bg", urlOf(heroIdx));
+    // new photo on a layer above the old one, revealed by a circle growing from the card
+    const layer = document.createElement("div");
+    layer.className = "hero-reveal";
+    layer.style.setProperty("--img", urlOf(heroIdx));
+    const cs = getComputedStyle(heroBg), hr = hero.getBoundingClientRect(), br = bgSwitch.getBoundingClientRect();
+    layer.style.backgroundPosition = cs.backgroundPosition.split(",")[0];
+    layer.style.translate = cs.translate;
+    layer.style.setProperty("--x", (br.left + br.width / 2 - hr.left).toFixed(0) + "px");
+    layer.style.setProperty("--y", (br.top + br.height / 2 - hr.top).toFixed(0) + "px");
+    heroBg.after(layer);
     bgSwitch.classList.add("is-turning");
     showThumb();
-    const done = () => { if (!page.isConnected) return; page.remove(); bgSwitch.classList.remove("is-turning"); turning = false; };
-    page.addEventListener("animationend", done, { once: true });
-    setTimeout(done, 1600); // backup if the animation end event never arrives
+    const done = () => {
+      if (!layer.isConnected) return;
+      heroBg.style.setProperty("--bg", urlOf(heroIdx));
+      requestAnimationFrame(() => layer.remove());
+      bgSwitch.classList.remove("is-turning");
+      turning = false;
+    };
+    layer.addEventListener("animationend", (e) => { if (e.target === layer) done(); });
+    setTimeout(done, 1500); // backup if the animation end event never arrives
   });
 
   /* ---------- about: diamond videos play only while on screen ---------- */
