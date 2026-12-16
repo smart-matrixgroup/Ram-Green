@@ -3,10 +3,12 @@
 // - Built JS/CSS (hashed names) and photos: saved the first time they load.
 // - Fonts and project photos from other sites: saved copy first, refreshed in the background.
 // - Never touches form posts or anything that is not a GET.
-const VERSION = "v1";
+const VERSION = "v2";
+// works at the site root and under a sub-path (e.g. GitHub Pages /Ram-Green/)
+const BASE = new URL(self.registration.scope).pathname;
 const SHELL = `rg-site-shell-${VERSION}`;
 const RUNTIME = `rg-site-runtime-${VERSION}`;
-const PRECACHE = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/assets/hero.png", "/assets/mascot.png"];
+const PRECACHE = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "assets/hero.png", "assets/mascot.png"];
 const HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "images.unsplash.com"];
 
 self.addEventListener("install", (e) => {
@@ -39,13 +41,13 @@ self.addEventListener("fetch", (e) => {
 
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => {
-      if (res.ok) caches.open(SHELL).then((c) => c.put("/", res.clone()));
+      if (res.ok) caches.open(SHELL).then((c) => c.put(BASE, res.clone()));
       return res;
-    }).catch(() => caches.match("/")));
+    }).catch(() => caches.match(BASE)));
     return;
   }
 
-  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith(BASE + "assets/") || url.pathname.startsWith(BASE + "icons/")) {
     // videos are large and streamed in ranges: leave them to the network
     if (/\.(mp4|webm)$/.test(url.pathname)) return;
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) save(req, res.clone()); return res; })));
