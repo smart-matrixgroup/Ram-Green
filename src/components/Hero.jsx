@@ -41,7 +41,7 @@ export default function Hero() {
         <div className="hero-bg" aria-hidden="true"></div>
         <div className="hero-sky" aria-hidden="true"></div>
 
-        <h1 className="hero-word" id="heroWord" aria-label="Ram Green">RAM GREEN</h1>
+        <h1 className="hero-word" id="heroWord" aria-label="Ram Green Solar">RAM GREEN SOLAR</h1>
 
   
         <button type="button" className="frost-light pill-installed reveal" id="bgSwitch" style={{ "--d": ".5s" }} aria-label="Show the next photo">
@@ -94,7 +94,10 @@ export default function Hero() {
             </div>
             <div className="band-center">
               <h2>POWER TODAY,<br />PROTECT TOMORROW</h2>
-              <a href="#calculator" className="btn btn-sun btn-lg">START SAVING <svg className="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+              <div className="band-btns">
+                <a href="#calculator" className="btn btn-sun btn-lg">START SAVING <svg className="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+                <button type="button" data-open-cost className="btn btn-glass btn-lg"><svg className="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5V18" /></svg>Price calculator</button>
+              </div>
             </div>
             <div className="band-right">
               <h3>CLIENT REVIEWS</h3>

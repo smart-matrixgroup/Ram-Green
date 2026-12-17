@@ -25,6 +25,7 @@ export default function Calculator() {
                 <li>Financing from 0% APR</li>
                 <li>Price locked for 60 days</li>
               </ul>
+              <button type="button" data-open-cost className="calc-more">Check the price per panel</button>
             </div>
             <div className="calc-card" data-reveal="right">
               <label htmlFor="bill" className="calc-label">Monthly electricity bill <output id="billOut">$180</output></label>

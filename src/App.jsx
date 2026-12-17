@@ -14,6 +14,7 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import Overlays from "./components/Overlays.jsx";
 import MobileTabBar from "./components/MobileTabBar.jsx";
+import SolarCost from "./components/SolarCost.jsx";
 import { initSite } from "./lib/site.js";
 import { backClosesPanels } from "./lib/appMode.js";
 
@@ -50,6 +51,7 @@ export default function App() {
       <Footer />
       <Overlays />
       <MobileTabBar />
+      <SolarCost />
     </>
   );
 }
