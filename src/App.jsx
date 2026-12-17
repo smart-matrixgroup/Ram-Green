@@ -15,6 +15,7 @@ import Footer from "./components/Footer.jsx";
 import Overlays from "./components/Overlays.jsx";
 import MobileTabBar from "./components/MobileTabBar.jsx";
 import SolarCost from "./components/SolarCost.jsx";
+import SeasonalEffects from "./components/SeasonalEffects.jsx";
 import { initSite } from "./lib/site.js";
 import { backClosesPanels } from "./lib/appMode.js";
 
@@ -52,6 +53,7 @@ export default function App() {
       <Overlays />
       <MobileTabBar />
       <SolarCost />
+      <SeasonalEffects />
     </>
   );
 }

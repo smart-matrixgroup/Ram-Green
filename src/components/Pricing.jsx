@@ -16,7 +16,7 @@ export default function Pricing() {
             <article className="price-card glass" data-reveal="up">
               <h3>Essential</h3>
               <p className="p-desc">For smaller homes and lower bills.</p>
-              <p className="p-amt"><span className="p-val" data-buy="$11,900" data-fin="$89">$11,900</span><span className="p-per" data-buy="from, installed" data-fin="/ month, 20 yrs">from, installed</span></p>
+              <p className="p-amt"><span className="p-val" data-buy="Rs. 3,510,500" data-fin="Rs. 26,250">Rs. 3,510,500</span><span className="p-per" data-buy="from, installed" data-fin="/ month, 20 yrs">from, installed</span></p>
               <ul><li>5 kW system, 12 panels</li><li>String inverter</li><li>App monitoring</li><li>25-year panel warranty</li></ul>
               <a href="#quote" className="btn btn-outline btn-block">Choose Essential</a>
             </article>
@@ -24,7 +24,7 @@ export default function Pricing() {
               <span className="flag">Most chosen</span>
               <h3>Home Plus</h3>
               <p className="p-desc">Solar with battery backup for outages.</p>
-              <p className="p-amt"><span className="p-val" data-buy="$24,500" data-fin="$179">$24,500</span><span className="p-per" data-buy="from, installed" data-fin="/ month, 20 yrs">from, installed</span></p>
+              <p className="p-amt"><span className="p-val" data-buy="Rs. 7,227,500" data-fin="Rs. 52,800">Rs. 7,227,500</span><span className="p-per" data-buy="from, installed" data-fin="/ month, 20 yrs">from, installed</span></p>
               <ul><li>8.5 kW system, 20 panels</li><li>13.5 kWh home battery</li><li>Micro-inverters</li><li>Backup for essential circuits</li><li>25-year full warranty</li></ul>
               <a href="#quote" className="btn btn-sun btn-block">Choose Home Plus</a>
             </article>

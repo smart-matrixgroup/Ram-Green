@@ -9,7 +9,7 @@
 export const GOOGLE = {
   PLACE_ID: "",
   API_KEY: "",
-  NAME: "Ram Green Solar",
+  NAME: "Ram Green Energy Trincomalee",
 };
 
 const q = encodeURIComponent(GOOGLE.NAME);

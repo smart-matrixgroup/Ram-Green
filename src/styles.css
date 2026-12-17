@@ -2041,13 +2041,73 @@ a.ct-row:hover, .ct-row:first-child { background: rgba(255,255,255,.06); }
 }
 .services::after { display: none; }
 
-/* about: plain dark theme, wave-cut edges, fills the screen */
+/* about: futuristic solar + wind city background with clean readability scrim */
 .about-shell {
+  position: relative;
+  overflow: hidden;
   min-height: min(100svh, 940px);
+  background: #061529;
+}
+.about-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.about-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.about-bg-scrim {
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(42% 60% at 74% 52%, rgba(255,198,26,.09), transparent 70%),
-    radial-gradient(38% 55% at 10% 85%, rgba(31,122,77,.16), transparent 70%),
-    linear-gradient(160deg, #0D2A4D 0%, #0A2342 45%, #061529 100%);
+    linear-gradient(90deg, rgba(6,20,42,.82) 0%, rgba(6,20,42,.48) 48%, rgba(6,20,42,.2) 100%),
+    linear-gradient(180deg, rgba(6,20,42,.38) 0%, rgba(6,20,42,.1) 50%, rgba(6,20,42,.52) 100%);
+}
+.about-copy.glass-panel {
+  background: rgba(7, 22, 46, 0.56);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: clamp(26px, 3.4vw, 42px);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+.about-eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 198, 26, 0.15);
+  border: 1px solid rgba(255, 198, 26, 0.35);
+  color: #F6E3AE;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.nav-wa {
+  background: linear-gradient(135deg, #25D366 0%, #179E4C 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 20px -8px rgba(23, 158, 76, 0.7) !important;
+  gap: 8px;
+}
+.nav-wa:hover {
+  background: linear-gradient(135deg, #22C55E 0%, #15803D 100%) !important;
+  transform: translateY(-1px);
+}
+.wa-brand-ic {
+  width: 19px;
+  height: 19px;
+  color: #fff;
+  flex: none;
 }
 /* services photo: show the panels + turbines and blend the edges into the navy waves */
 .services { background: var(--navy); }
@@ -2509,20 +2569,32 @@ a.ct-row:hover, .ct-row:first-child { background: rgba(255,255,255,.06); }
 
 html.cost-open { overflow: hidden; }
 .cost {
-  width: min(980px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 40px);
-  padding: 0; border: 0; border-radius: 28px; background: #F6F9FD; color: var(--navy);
-  box-shadow: 0 40px 90px -30px rgba(6,20,45,.7); overflow: auto; overscroll-behavior: contain;
+  position: fixed; inset: 0 0 0 auto;
+  width: min(560px, 100%); height: 100dvh; max-width: none; max-height: 100dvh;
+  margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 26px 0 0 26px;
+  background: #F6F9FD; color: var(--navy);
+  box-shadow: -24px 0 70px -20px rgba(6,20,45,.55); overflow: auto; overscroll-behavior: contain;
 }
-.cost::backdrop { background: rgba(6,20,45,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.cost[open] { animation: costIn .45s cubic-bezier(.2,.8,.2,1); }
-@keyframes costIn { from { opacity: 0; transform: translateY(28px) scale(.97); } }
-.cost-card { padding: 28px 30px 30px; }
-.cost-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
-.cost-top h2 { font: 600 34px/1.1 var(--f-display); }
-.cost-top p { margin: 6px 0 0; color: #4A5B73; font-size: 15px; }
-.cost-x { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 16px -8px rgba(10,35,66,.5); }
+.cost::backdrop { background: rgba(6,20,45,.52); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cost[open] { animation: costSlideIn .34s cubic-bezier(.22,1,.36,1); }
+@keyframes costSlideIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+.cost-card { padding: 24px 22px calc(28px + env(safe-area-inset-bottom)); }
+.cost-top { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.cost-top h2 { font: 600 30px/1.1 var(--f-display); }
+.cost-top p { margin: 5px 0 0; color: #4A5B73; font-size: 14px; }
+.cost-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 16px -8px rgba(10,35,66,.5); }
 .cost-x svg { width: 18px; height: 18px; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; }
-.cost-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; }
+.cost-fx { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; padding: 10px 12px; border-radius: 16px; background: #E9F0F8; }
+.cost-cur-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px -4px rgba(10,35,66,.25); }
+.cost-cur-switch button { border: 0; border-radius: 999px; padding: 7px 14px; background: none; color: #4A5B73; font: 700 13px/1 var(--f-body); cursor: pointer; transition: background .2s, color .2s; }
+.cost-cur-switch button[aria-pressed="true"] { background: var(--navy); color: #F6E3AE; }
+.cost-fx-rate { display: inline-flex; align-items: center; gap: 8px; border: 0; background: #fff; border-radius: 12px; padding: 6px 10px; cursor: pointer; color: var(--navy); text-align: right; box-shadow: 0 2px 8px -4px rgba(10,35,66,.2); }
+.cost-fx-rate strong { display: block; font: 700 12.5px/1.15 var(--f-body); }
+.cost-fx-rate small { display: block; font: 600 11px/1.15 var(--f-body); color: #5A6779; }
+.cost-fx-rate svg { width: 15px; height: 15px; fill: none; stroke: var(--navy); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.cost-fx-rate svg.is-spin { animation: costSpin .8s linear infinite; }
+@keyframes costSpin { to { transform: rotate(360deg); } }
+.cost-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
 .cost-in { display: flex; flex-direction: column; gap: 20px; }
 .cost-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px; background: #E3EBF5; }
 .cost-tabs button { border: 0; border-radius: 999px; padding: 11px 8px; background: none; color: #4A5B73; font: 600 14px/1 var(--f-body); cursor: pointer; transition: background .25s, color .25s; }
@@ -2564,15 +2636,167 @@ html.cost-open { overflow: hidden; }
 .cost-save small { font-size: 13px; font-weight: 600; }
 .cost-note { margin: 0; font-size: 12px; color: #8A99AD; text-align: center; }
 @media (max-width: 760px) {
-  .cost { width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 26px 26px 0 0; }
-  .cost[open] { animation-name: costUp; }
-  @keyframes costUp { from { transform: translateY(100%); } }
-  .cost-card { padding: 20px 16px calc(22px + env(safe-area-inset-bottom)); }
-  .cost-top h2 { font-size: 27px; }
+  .cost { width: min(100%, 460px); height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 22px 0 0 22px; }
+  .cost[open] { animation-name: costSlideIn; }
+  .cost-card { padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); }
+  .cost-top h2 { font-size: 26px; }
   .cost-body { grid-template-columns: minmax(0,1fr); }
   .cost-out { padding: 16px; }
-  .cost-hero strong { font-size: 40px; }
+  .cost-hero strong { font-size: 38px; }
   .band-btns .btn { flex: 1 1 100%; max-width: 320px; }
 }
 @media (prefers-reduced-motion: reduce) { .cost[open] { animation: none; } }
 .cost { font-variant-numeric: lining-nums tabular-nums; } .cost-x:focus:not(:focus-visible) { outline: none; }
+
+/* ============ 4-Season Atmospheric Effects (Winter/Xmas, Spring, Summer, Autumn) ============ */
+.season-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+}
+.season-frost {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(186, 230, 253, 0.22);
+  background: radial-gradient(circle at 50% 0%, rgba(186, 230, 253, 0.14), transparent 55%);
+}
+.season-sunbeams {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sun-ray {
+  position: absolute;
+  top: -20%;
+  width: 28vw;
+  height: 140%;
+  background: linear-gradient(180deg, rgba(255, 214, 102, 0.16) 0%, rgba(255, 214, 102, 0) 75%);
+  transform: rotate(22deg);
+  filter: blur(18px);
+  animation: summerRay 10s ease-in-out infinite;
+}
+.sun-ray.r1 { left: 8%; animation-delay: 0s; }
+.sun-ray.r2 { left: 42%; animation-delay: -3.5s; opacity: 0.7; }
+.sun-ray.r3 { left: 74%; animation-delay: -7s; opacity: 0.55; }
+@keyframes summerRay {
+  0%, 100% { transform: rotate(22deg) translateX(0); opacity: 0.45; }
+  50% { transform: rotate(24deg) translateX(30px); opacity: 0.85; }
+}
+.santa-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: drop-shadow(0 8px 16px rgba(10, 35, 66, 0.45));
+  animation: santaSwoop 26s ease-in-out infinite;
+}
+.santa-bob {
+  animation: santaWaveBob 2.8s ease-in-out infinite;
+}
+.santa-plane-wrap {
+  position: relative;
+  width: clamp(82px, 7.8vw, 118px);
+}
+.santa-img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.santa-ribbon {
+  position: absolute;
+  left: -14%;
+  top: 4%;
+  width: 46%;
+  height: auto;
+  transform-origin: right center;
+  animation: santaFlagFlutter 0.7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.santa-prop {
+  position: absolute;
+  left: 88.5%;
+  top: 60%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-12deg) scaleX(0.55);
+  pointer-events: none;
+}
+.santa-prop-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santaPropSpin 0.24s linear infinite;
+}
+@keyframes santaSwoop {
+  /* Enter top-left, slow down in center to wave, then swoop off right */
+  0%   { transform: translate(-140px, 75px) rotate(10deg) scaleX(1); opacity: 0; }
+  5%   { opacity: 1; }
+  19%  { transform: translate(40vw, 195px) rotate(-3deg) scaleX(1); opacity: 1; }
+  30%  { transform: translate(48vw, 185px) rotate(0deg) scaleX(1); opacity: 1; }
+  44%  { transform: translate(calc(100vw + 150px), 110px) rotate(-10deg) scaleX(1); opacity: 1; }
+  46%  { transform: translate(calc(100vw + 160px), 110px) scaleX(1); opacity: 0; }
+  /* Flip off-screen right, slow down in center to wave, then swoop off top-left */
+  49%  { transform: translate(calc(100vw + 160px), 255px) rotate(8deg) scaleX(-1); opacity: 0; }
+  54%  { opacity: 1; }
+  69%  { transform: translate(48vw, 130px) rotate(-2deg) scaleX(-1); opacity: 1; }
+  80%  { transform: translate(40vw, 138px) rotate(0deg) scaleX(-1); opacity: 1; }
+  94%  { transform: translate(-150px, 190px) rotate(8deg) scaleX(-1); opacity: 1; }
+  97%  { transform: translate(-160px, 190px) scaleX(-1); opacity: 0; }
+  100% { transform: translate(-140px, 75px) rotate(10deg) scaleX(1); opacity: 0; }
+}
+@keyframes santaFlagFlutter {
+  0%   { transform: skewY(-6deg) scaleX(0.95); }
+  100% { transform: skewY(7deg) scaleX(1.06); }
+}
+@keyframes santaWaveBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes santaPropSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.season-particles {
+  position: absolute;
+  inset: 0;
+}
+.s-part {
+  position: absolute;
+  top: -40px;
+  font-size: var(--sz, 14px);
+  line-height: 1;
+  opacity: 0;
+  user-select: none;
+  animation: seasonFall 11s linear infinite;
+}
+.s-part.is-winter {
+  color: #E0F2FE;
+  text-shadow: 0 0 8px rgba(186, 230, 253, 0.7);
+}
+.s-part.is-summer {
+  color: #FDE047;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+  animation-name: seasonFloat;
+}
+.s-part.is-spring {
+  filter: drop-shadow(0 2px 6px rgba(244, 114, 182, 0.35));
+}
+.s-part.is-autumn {
+  filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.35));
+}
+@keyframes seasonFall {
+  0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.78; }
+  88% { opacity: 0.72; }
+  100% { transform: translateY(105vh) translateX(var(--dx, 24px)) rotate(260deg); opacity: 0; }
+}
+@keyframes seasonFloat {
+  0% { transform: translateY(102vh) translateX(0) scale(0.7); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(-30px) translateX(var(--dx, 20px)) scale(1.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-part, .santa-flight, .sun-ray { animation: none; display: none; }
+}

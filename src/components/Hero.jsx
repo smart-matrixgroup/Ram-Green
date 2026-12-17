@@ -30,7 +30,21 @@ export default function Hero() {
               <li><a href="#about"><svg className="nav-ic" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M3 8l9 5 9-5M12 13v8" /></svg>Products</a></li>
               <li><a href="#pricing"><svg className="nav-ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.3" /></svg>Pricing</a></li>
             </ul>
-            <a href="#quote" className="btn btn-navy nav-cta">Get a Quote <svg className="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a
+              href="https://wa.me/94705005200?text=Hi%20Ram%20Green%20Solar%2C%20I%27d%20like%20a%20solar%20quote."
+              target="_blank"
+              rel="noopener"
+              className="btn btn-navy nav-cta nav-wa"
+              aria-label="Chat with Ram Green on WhatsApp"
+            >
+              <svg className="wa-brand-ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.95 1.31h.01c5.53 0 10.02-4.49 10.02-10.02A10.03 10.03 0 0 0 12.04 2Zm5.82 14.23c-.25.7-1.44 1.33-2 1.41-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"
+                />
+              </svg>
+              WhatsApp
+            </a>
             <button className="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
           </nav>
         </div>

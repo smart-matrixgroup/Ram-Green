@@ -1,7 +1,7 @@
 // Products: what Ram Green sells, each one opens WhatsApp with a ready message, plus a diamond grid of product photos.
 // The last diamond plays /assets/videos/products.mp4 once that file is added (until then it shows its photo).
 
-const WHATSAPP = "18005550199"; // same number as the contact section (data-whatsapp in Contact.jsx)
+const WHATSAPP = "94705005200"; // Ram Green Energy WhatsApp (+94 70 500 5200)
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 const PRODUCTS = [
@@ -24,9 +24,14 @@ export default function About() {
     <>
       <section className="about" id="about">
         <div className="about-shell">
-          <div className="about-copy" data-reveal="left">
+          <div className="about-fx" aria-hidden="true">
+            <img className="about-bg-img" src="/assets/about-city-bg.jpg" alt="" />
+            <div className="about-bg-scrim" />
+          </div>
+          <div className="about-copy glass-panel" data-reveal="left">
+            <span className="about-eyebrow">DIRECT HARDWARE &amp; SPARES</span>
             <h2>Solar products, ready to order</h2>
-            <p>Buy the same parts our engineers install, with genuine warranty and delivery. Tap a product to ask for its price on WhatsApp.</p>
+            <p>Buy the exact Tier-1 components our engineers install—backed by genuine manufacturer warranties, technical sizing advice, and islandwide delivery. Tap any product below to check live LKR pricing on WhatsApp.</p>
             <ul className="about-feats">
               {PRODUCTS.map((p) => (
                 <li key={p.name}>
@@ -43,7 +48,11 @@ export default function About() {
           <div className="about-diamonds">
             <div className="dm-grid">
               <figure className="dm dm-big" data-reveal="zoom" style={{ "--rd": "0.0s" }}>
-                <div className="dm-in"><Photo src="/assets/products/solar-panel.jpg" alt="Solar panel" /></div>
+                <div className="dm-in">
+                  <video autoPlay muted loop playsInline preload="metadata" poster="/assets/products/solar-panel.jpg" aria-label="Ram Green solar products video">
+                    <source src="/assets/videos/about-1.mp4" type="video/mp4" />
+                  </video>
+                </div>
               </figure>
               <figure className="dm dm-r1" data-reveal="zoom" style={{ "--rd": "0.1s" }}>
                 <div className="dm-in"><Photo src="/assets/products/inverter.jpg" alt="Hybrid inverter" /></div>

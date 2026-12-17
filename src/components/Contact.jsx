@@ -2,7 +2,7 @@
 export default function Contact() {
   return (
     <>
-      <section className="quote contact" id="quote" data-name="Ram Green Solar" data-phone="+18005550199" data-phone-label="(800) 555-0199" data-whatsapp="18005550199" data-email="hello@ramgreen.example" data-street="1200 Solar Way, Suite 4" data-city="Austin, TX 78701" data-map="Austin, TX 78701">
+      <section className="quote contact" id="quote" data-name="Ram Green Energy (Pvt) Ltd" data-phone="+94705005200" data-phone-label="+94 70 500 5200" data-whatsapp="94705005200" data-email="ramgreenenergy@gmail.com" data-street="No. 135 B, Inner Harbour Road, Orrs Hill" data-city="Trincomalee, Sri Lanka" data-map="Ram Green Energy, Trincomalee, Sri Lanka">
         <div className="quote-shell">
           <svg className="quote-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C300 140 520 0 760 60 S1200 140 1440 40 L1440 0 L0 0Z" /></svg>
           <div className="ct-stage">
