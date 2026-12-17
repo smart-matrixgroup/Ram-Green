@@ -1,5 +1,7 @@
 // All page interactions (scroll effects, side rail, carousels, calculator, map, form).
 // Ported from the static site: it works on the rendered DOM, so call initSite() once after the page mounts.
+import { connectGoogleReviews } from "./google.js";
+
 export function initSite() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -483,6 +485,7 @@ export function initSite() {
   });
 
   /* ---------- reviews: stacked carousel on a timer ---------- */
+  connectGoogleReviews();
   const stage = $("#revStage"), revs = $$(".rev", stage), dotsBox = $("#revDots");
   const N = revs.length, DUR = 4800;
   let cur = 0, timer = null, inView = false, hover = false;
