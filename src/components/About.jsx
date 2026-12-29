@@ -1,25 +1,25 @@
 // Products: what Ram Green sells, each one opens WhatsApp with a ready message, plus a diamond grid of product photos.
 // The last diamond plays /assets/videos/products.mp4 once that file is added (until then it shows its photo).
 
-const WHATSAPP = "94705005200"; // Ram Green Energy WhatsApp (+94 70 500 5200)
-const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-
-const PRODUCTS = [
-  { name: "Solar panels", icon: <><rect x="3" y="5" width="18" height="12" rx="1.5" /><path d="M3 11h18M9 5v12M15 5v12M12 17v3M8 20h8" /></> },
-  { name: "Hybrid inverters", icon: <><rect x="5" y="3" width="14" height="18" rx="2.5" /><circle cx="12" cy="10" r="3.5" /><path d="M9 17h6" /></> },
-  { name: "Lithium batteries", icon: <><rect x="6" y="4" width="12" height="17" rx="2" /><path d="M10 2h4M13 8l-2.5 4h3L11 16" /></> },
-  { name: "PV combiner boxes", icon: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 9v6M11 9v6M15 9v6M19 9v6" /></> },
-  { name: "Mounting kits", icon: <><path d="M4 18 20 6" /><path d="M6 20v-4M18 10V4M4 20h4M16 4h4" /></> },
-  { name: "Solar street lights", icon: <><path d="M12 21V9" /><path d="M12 9c0-3 2-5 6-5v3c-2 0-3 1-3 2z" /><path d="M8 21h8" /></> },
-];
+import { useContent, asset, waLink } from "../content/index.js";
+import { UPLOAD_PATH } from "../content/rules.js";
+import { AddHere, draggable, heading } from "../content/Editable.jsx";
+import { KIND_ICONS } from "../content/icons.jsx";
 
 const WaIcon = () => (
   <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.2z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z" /></svg>
 );
 
-const Photo = ({ src, alt }) => <img src={src} alt={alt} />;
+const Photo = ({ product }) => <img src={asset(product.photo)} alt={product.name} />;
+// the film shows until the owner uploads an own photo for that product
+const ownPhoto = (product) => UPLOAD_PATH.test(product.photo) || product.photo.startsWith("data:");
 
 export default function About() {
+  const content = useContent();
+  const { products, contact, texts } = content;
+  const shown = products.filter((p) => p.show);
+  const at = (i) => shown[i % shown.length]; // the six diamonds; fewer products repeat
+  const wa = (text) => waLink(contact, text);
   return (
     <>
       <section className="about" id="about">
@@ -29,49 +29,49 @@ export default function About() {
             <div className="about-bg-scrim" />
           </div>
           <div className="about-copy glass-panel" data-reveal="left">
-            <span className="about-eyebrow">DIRECT HARDWARE &amp; SPARES</span>
-            <h2>Solar products, ready to order</h2>
-            <p>Buy the exact Tier-1 components our engineers install—backed by genuine manufacturer warranties, technical sizing advice, and islandwide delivery. Tap any product below to check live LKR pricing on WhatsApp.</p>
+            <span className="about-eyebrow" {...heading(content, "productsEyebrow")}>{texts.productsEyebrow}</span>
+            <h2 {...heading(content, "productsTitle")}>{texts.productsTitle}</h2>
+            <p {...heading(content, "productsText")}>{texts.productsText}</p>
             <ul className="about-feats">
-              {PRODUCTS.map((p) => (
-                <li key={p.name}>
+              {shown.map((p) => (
+                <li key={p.id} data-sm={`products:${p.id}`} {...draggable("products", p.id)}>
                   <a href={wa(`Hi Ram Green, I'd like the price and availability of ${p.name.toLowerCase()}.`)} target="_blank" rel="noopener">
-                    <span className="af-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{p.icon}</svg></span>{p.name}
+                    <span className="af-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{KIND_ICONS[p.kind]}</svg></span><span><span data-edit="name">{p.name}</span>{p.price && <small className="af-price" data-edit="price">{p.price}</small>}</span>
                   </a>
                 </li>
               ))}
             </ul>
+            <AddHere group="products">Add product</AddHere>
             <a href={wa("Hi Ram Green, I'd like to buy solar products. Please share prices.")} target="_blank" rel="noopener" className="btn about-btn about-wa">
-              <WaIcon /> Order on WhatsApp
+              <WaIcon /> <span {...heading(content, "productsButton")}>{texts.productsButton}</span>
             </a>
           </div>
           <div className="about-diamonds">
             <div className="dm-grid">
-              <figure className="dm dm-big" data-reveal="zoom" style={{ "--rd": "0.0s" }}>
+              <figure className="dm dm-big" data-sm={`products:${at(0).id}`} data-reveal="zoom" style={{ "--rd": "0.0s" }}>
                 <div className="dm-in">
-                  <video autoPlay muted loop playsInline preload="metadata" poster="/assets/products/solar-panel.jpg" aria-label="Ram Green solar products video">
+                  {ownPhoto(at(0)) ? <Photo product={at(0)} /> : <video autoPlay muted loop playsInline preload="metadata" poster={asset(at(0).photo)} aria-label="Ram Green solar products video">
                     <source src="/assets/videos/about-1.mp4" type="video/mp4" />
-                  </video>
+                  </video>}
                 </div>
               </figure>
-              <figure className="dm dm-r1" data-reveal="zoom" style={{ "--rd": "0.1s" }}>
-                <div className="dm-in"><Photo src="/assets/products/inverter.jpg" alt="Hybrid inverter" /></div>
+              <figure className="dm dm-r1" data-sm={`products:${at(1).id}`} data-reveal="zoom" style={{ "--rd": "0.1s" }}>
+                <div className="dm-in"><Photo product={at(1)} /></div>
               </figure>
-              <figure className="dm dm-r2" data-reveal="zoom" style={{ "--rd": "0.2s" }}>
-                <div className="dm-in"><Photo src="/assets/products/battery.jpg" alt="Lithium battery" /></div>
+              <figure className="dm dm-r2" data-sm={`products:${at(2).id}`} data-reveal="zoom" style={{ "--rd": "0.2s" }}>
+                <div className="dm-in"><Photo product={at(2)} /></div>
               </figure>
-              <figure className="dm dm-l1" data-reveal="zoom" style={{ "--rd": "0.3s" }}>
-                <div className="dm-in"><Photo src="/assets/products/combiner-box.jpg" alt="PV combiner box" /></div>
+              <figure className="dm dm-l1" data-sm={`products:${at(3).id}`} data-reveal="zoom" style={{ "--rd": "0.3s" }}>
+                <div className="dm-in"><Photo product={at(3)} /></div>
               </figure>
-              <figure className="dm dm-l2" data-reveal="zoom" style={{ "--rd": "0.4s" }}>
-                <div className="dm-in"><Photo src="/assets/products/mounting-kit.jpg" alt="Solar mounting kit" /></div>
+              <figure className="dm dm-l2" data-sm={`products:${at(4).id}`} data-reveal="zoom" style={{ "--rd": "0.4s" }}>
+                <div className="dm-in"><Photo product={at(4)} /></div>
               </figure>
-              <figure className="dm dm-b1" data-reveal="zoom" style={{ "--rd": "0.5s" }}>
+              <figure className="dm dm-b1" data-sm={`products:${at(5).id}`} data-reveal="zoom" style={{ "--rd": "0.5s" }}>
                 <div className="dm-in">
-                  {/* add public/assets/videos/products.mp4 and it plays here */}
-                  <video muted loop playsInline preload="none" poster="/assets/products/street-light.jpg" aria-label="Ram Green products">
+                  {ownPhoto(at(5)) ? <Photo product={at(5)} /> : <video muted loop playsInline preload="none" poster={asset(at(5).photo)} aria-label="Ram Green products">
                     <source src="/assets/videos/products.mp4" type="video/mp4" />
-                  </video>
+                  </video>}
                 </div>
               </figure>
               <span className="dm-badge" data-reveal="zoom" style={{ "--rd": ".7s" }} aria-hidden="true">

@@ -1,5 +1,11 @@
 // Home screen: top nav, RAM GREEN wordmark over the house photo, glass cards and band.
+import { useContent, waLink } from "../content/index.js";
+import { ButtonTag, heading } from "../content/Editable.jsx";
+
 export default function Hero() {
+  const content = useContent();
+  const { contact, texts: t } = content;
+  const h = (key) => heading(content, key);
   return (
     <>
       <div className="nav-slot">
@@ -31,7 +37,7 @@ export default function Hero() {
               <li><a href="#pricing"><svg className="nav-ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.3" /></svg>Pricing</a></li>
             </ul>
             <a
-              href="https://wa.me/94705005200?text=Hi%20Ram%20Green%20Solar%2C%20I%27d%20like%20a%20solar%20quote."
+              href={waLink(contact, "Hi Ram Green Solar, I'd like a solar quote.")}
               target="_blank"
               rel="noopener"
               className="btn btn-navy nav-cta nav-wa"
@@ -51,17 +57,17 @@ export default function Hero() {
 
 
 
-      <header className="hero" id="top">
+      <header className="hero" id="top" data-sm="banner">
         <div className="hero-bg" aria-hidden="true"></div>
         <div className="hero-sky" aria-hidden="true"></div>
 
-        <h1 className="hero-word" id="heroWord" aria-label="Ram Green Solar">RAM GREEN SOLAR</h1>
+        <h1 className="hero-word" id="heroWord" aria-label={t.heroWord} {...h("heroWord")}>{t.heroWord}</h1>
 
   
-        <button type="button" className="frost-light pill-installed reveal" id="bgSwitch" style={{ "--d": ".5s" }} aria-label="Show the next photo">
-          <span className="pill-thumb" id="bgThumb" aria-hidden="true"><span className="swap-ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.6M20 4v4.6h-4.6M20 12a8 8 0 0 1-13.7 5.7L4 15.4M4 20v-4.6h4.6" /></svg></span></span>
-          <span className="pill-copy"><strong>7K+</strong><span>Systems Installed</span></span>
-        </button>
+        <ButtonTag type="button" className="frost-light pill-installed reveal" id="bgSwitch" style={{ "--d": ".5s" }} aria-label="Show the next photo">
+          <span className="pill-thumb" id="bgThumb" data-pass="" aria-hidden="true"><span className="swap-ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.6M20 4v4.6h-4.6M20 12a8 8 0 0 1-13.7 5.7L4 15.4M4 20v-4.6h4.6" /></svg></span></span>
+          <span className="pill-copy"><strong {...h("heroCount")}>{t.heroCount}</strong><span {...h("heroCountText")}>{t.heroCountText}</span></span>
+        </ButtonTag>
 
   
         <div className="live-stack reveal" style={{ "--d": ".65s" }}>
@@ -103,14 +109,14 @@ export default function Hero() {
                 <span className="ico ico-navy"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" /><path d="M5 19 13 11" /></svg></span>
                 <span className="ico ico-sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg></span>
               </div>
-              <p>Ram Green delivers efficient solar solutions engineered for lasting performance.</p>
-              <a href="#solutions" className="link-under">EXPLORE SOLUTIONS</a>
+              <p {...h("heroText")}>{t.heroText}</p>
+              <a href="#solutions" className="link-under" {...h("heroLink")}>{t.heroLink}</a>
             </div>
             <div className="band-center">
-              <h2>POWER TODAY,<br />PROTECT TOMORROW</h2>
+              <h2><span {...h("heroTitle1")}>{t.heroTitle1}</span><br /><span {...h("heroTitle2")}>{t.heroTitle2}</span></h2>
               <div className="band-btns">
-                <a href="#calculator" className="btn btn-sun btn-lg">START SAVING <svg className="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-                <button type="button" data-open-cost className="btn btn-glass btn-lg"><svg className="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5V18" /></svg>Price calculator</button>
+                <a href="#calculator" className="btn btn-sun btn-lg"><span {...h("heroButton")}>{t.heroButton}</span> <svg className="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+                <ButtonTag type="button" data-open-cost className="btn btn-glass btn-lg"><svg className="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5V18" /></svg><span {...h("heroButton2")}>{t.heroButton2}</span></ButtonTag>
               </div>
             </div>
             <div className="band-right">

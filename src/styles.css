@@ -1216,6 +1216,7 @@ input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 
 .pf-caption span { font-size: 13.5px; color: var(--muted); }
 .pf-caption.swap strong, .pf-caption.swap span { animation: pfCap .5s ease both; }
 .pf-caption.swap span { animation-delay: .06s; }
+.pf-caption.swap span span { animation: none; }
 @keyframes pfCap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pf-stage {
   --w: 270px; --h: 370px; --g1: min(245px, 22vw); --g2: min(440px, 37.5vw); --g3: min(560px, 46vw);
@@ -1901,7 +1902,7 @@ a.ct-row:hover, .ct-row:first-child { background: rgba(255,255,255,.06); }
 .ct-live { position: absolute; left: 31px; top: 24px; width: 10px; height: 10px; border-radius: 50%; background: #3DBE6E; box-shadow: 0 0 0 3px rgba(61,190,110,.25); animation: livePulse 1.8s ease-in-out infinite; }
 .ct-row:first-child .ct-ic svg { opacity: 0; }
 @keyframes livePulse { 50% { box-shadow: 0 0 0 7px rgba(61,190,110,0); } }
-.ct-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.ct-actions { display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 10px; }
 .ct-act {
   display: grid; justify-items: center; gap: 8px; padding: 14px 6px; border-radius: 18px; border: 0; cursor: pointer;
   font: 700 13px var(--f-body); color: #fff; text-align: center;
@@ -2408,6 +2409,10 @@ a.ct-row:hover, .ct-row:first-child { background: rgba(255,255,255,.06); }
   .ct-actions { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ct-act { grid-column: span 2; }
   .ct-act:nth-last-child(-n+2) { grid-column: span 3; }
+  /* other numbers of buttons also fill their rows */
+  .ct-actions[data-rest="0"] .ct-act { grid-column: span 2; }
+  .ct-actions[data-rest="1"] .ct-act:nth-last-child(-n+4) { grid-column: span 3; }
+  .ct-actions[data-count="1"] .ct-act:only-child { grid-column: 1 / -1; }
 }
 @media (max-width: 400px) {
   .mtab { left: 8px; right: 8px; gap: 2px; padding: 5px; }
@@ -2510,6 +2515,7 @@ a.ct-row:hover, .ct-row:first-child { background: rgba(255,255,255,.06); }
 .dm:hover .dm-in img { scale: 1.08; }
 .dm-in video { background: #fff; object-fit: cover; }
 .about-feats a { display: flex; align-items: center; gap: 10px; color: inherit; border-radius: 999px; padding-right: 10px; transition: color .2s, transform .2s; }
+.af-price { display: block; font-size: 12.5px; font-weight: 600; color: #F1D69B; }
 .about-feats a:hover { color: #F1D69B; transform: translateX(3px); }
 .about-feats a:hover .af-ic { background: var(--sun); color: var(--navy); }
 .about-feats a:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }

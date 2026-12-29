@@ -3,3 +3,6 @@ dist
 .env
 .env.*
 *.log
+# admin: local history while testing on this computer
+.cms-local
+.wrangler

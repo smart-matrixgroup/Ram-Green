@@ -1,0 +1,9 @@
+name = "ramgreen-admin"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "smart-matrixgroup/Ram-Green"
+GITHUB_BRANCH = "main"
+# add the real domain here when there is one, separated by a comma
+ALLOWED_ORIGINS = "https://smart-matrixgroup.github.io"

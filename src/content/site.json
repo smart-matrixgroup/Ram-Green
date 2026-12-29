@@ -1,0 +1,591 @@
+{
+  "banner": {
+    "photos": [
+      "/assets/hero.png",
+      "/assets/services/residential.jpg",
+      "/assets/services/commercial.jpg"
+    ]
+  },
+  "texts": {
+    "heroWord": "RAM GREEN SOLAR",
+    "heroTitle1": "POWER TODAY,",
+    "heroTitle2": "PROTECT TOMORROW",
+    "heroText": "Ram Green delivers efficient solar solutions engineered for lasting performance.",
+    "heroLink": "EXPLORE SOLUTIONS",
+    "heroButton": "START SAVING",
+    "heroButton2": "Price calculator",
+    "heroCount": "7K+",
+    "heroCountText": "Systems Installed",
+    "stat1": "7,200+",
+    "stat1Text": "Rooftops powered",
+    "stat2": "96 MW",
+    "stat2Text": "Capacity installed",
+    "stat3": "25 yr",
+    "stat3Text": "Performance warranty",
+    "stat4": "58k t",
+    "stat4Text": "CO₂ avoided each year",
+    "svcTitle": "Complete solar services, from first survey to lifetime care",
+    "svcButton": "Book a free survey",
+    "projTitle": "Recent installations",
+    "productsEyebrow": "DIRECT HARDWARE & SPARES",
+    "productsTitle": "Solar products, ready to order",
+    "productsText": "Buy the exact Tier-1 components our engineers install—backed by genuine manufacturer warranties, technical sizing advice, and islandwide delivery. Tap any product below to check live LKR pricing on WhatsApp.",
+    "productsButton": "Order on WhatsApp",
+    "plansTitle": "Clear pricing, before tax credits are even applied",
+    "contactTitle": "Get your free solar proposal",
+    "contactText": "Tell us a little about your property. An engineer, not a salesperson, will send a design and a fixed price within 48 hours.",
+    "contactButton": "Request my proposal"
+  },
+  "align": {},
+  "services": [
+    {
+      "id": "survey",
+      "name": "Site survey & design",
+      "text": "Drone roof scan, shade modelling, a system sized to your bills.",
+      "sub": "Free · about 1 hour on site",
+      "icon": "survey",
+      "photo": "/assets/services/survey.jpg",
+      "features": [
+        "Drone scan of your roof and shading",
+        "Review of 12 months of power bills",
+        "3D panel layout and output forecast",
+        "Fixed price with savings and payback"
+      ],
+      "facts": [
+        [
+          "Timeline",
+          "3–5 days"
+        ],
+        [
+          "Cost",
+          "Free"
+        ],
+        [
+          "You get",
+          "Full proposal"
+        ]
+      ],
+      "steps": [
+        [
+          "Book a visit",
+          "Pick a time that suits you",
+          "Day 1"
+        ],
+        [
+          "Roof scan",
+          "Engineer measures roof and wiring",
+          "Day 2"
+        ],
+        [
+          "Your design",
+          "Layout, price and savings sent by email",
+          "Day 5"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "install",
+      "name": "Panel installation",
+      "text": "Certified crews, most homes done in one day, permits included.",
+      "sub": "Certified crews · permits included",
+      "icon": "install",
+      "photo": "/assets/services/install.jpg",
+      "features": [
+        "Tier 1 panels and micro-inverters",
+        "All permits and grid connection handled",
+        "Roof protection and full clean-up",
+        "App set-up before the crew leaves"
+      ],
+      "facts": [
+        [
+          "Install time",
+          "1 day"
+        ],
+        [
+          "Warranty",
+          "25 years"
+        ],
+        [
+          "From",
+          "$11,900"
+        ]
+      ],
+      "steps": [
+        [
+          "Permits",
+          "We file with your council and utility",
+          "Week 1–3"
+        ],
+        [
+          "Install day",
+          "Panels, inverter and wiring fitted",
+          "Week 4"
+        ],
+        [
+          "Switch on",
+          "Utility inspection, then power on",
+          "Week 5–6"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "battery",
+      "name": "Battery & EV charging",
+      "text": "Store daytime sun for the evening and charge your car from the roof.",
+      "sub": "Backup power · smart car charging",
+      "icon": "battery",
+      "photo": "/assets/services/battery-ev.jpg",
+      "features": [
+        "Home battery keeps lights on in outages",
+        "Uses stored sun after dark",
+        "Smart EV charger runs on solar first",
+        "Add to an existing system any time"
+      ],
+      "facts": [
+        [
+          "Storage",
+          "10–27 kWh"
+        ],
+        [
+          "Backup",
+          "Whole home"
+        ],
+        [
+          "From",
+          "$9,800"
+        ]
+      ],
+      "steps": [
+        [
+          "Usage check",
+          "We size storage to your evenings",
+          "Day 1"
+        ],
+        [
+          "Fit battery & charger",
+          "Half-day install, no roof work",
+          "Week 2"
+        ],
+        [
+          "Smart schedule",
+          "App sets charge times automatically",
+          "Week 2"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "care",
+      "name": "Monitoring & care",
+      "text": "Live app tracking, yearly cleaning and fast repairs for 25 years.",
+      "sub": "Included for 25 years",
+      "icon": "care",
+      "photo": "/assets/services/monitoring.jpg",
+      "features": [
+        "Live output and savings in the app",
+        "Alerts before you notice a fault",
+        "Yearly panel clean and health check",
+        "Repairs covered under warranty"
+      ],
+      "facts": [
+        [
+          "Monitoring",
+          "24/7"
+        ],
+        [
+          "Response",
+          "48 hours"
+        ],
+        [
+          "Cleaning",
+          "Yearly"
+        ]
+      ],
+      "steps": [
+        [
+          "Live tracking",
+          "Watch output every minute",
+          "Always"
+        ],
+        [
+          "Health check",
+          "Engineer inspects and cleans panels",
+          "Yearly"
+        ],
+        [
+          "Fast repair",
+          "Technician on site within 48 hours",
+          "If needed"
+        ]
+      ],
+      "show": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "lakeview",
+      "name": "Lakeview Residence",
+      "loc": "Austin, Texas",
+      "size": "12.4 kW + battery",
+      "work": "Residential install · 2025",
+      "badge": "12.4 kW SOLAR | 13.5 kWh BATTERY",
+      "cat": "home",
+      "photos": [
+        "/assets/projects/waterfront.jpg",
+        "/assets/projects/pond-house.jpg",
+        "/assets/projects/trees-aerial.jpg"
+      ],
+      "features": [
+        "30 Tier 1 black panels",
+        "Micro-inverter on every panel",
+        "Whole-home battery backup",
+        "Smart app monitoring",
+        "Installed in one day"
+      ],
+      "facts": [
+        [
+          "Bill before",
+          "$240"
+        ],
+        [
+          "Bill now",
+          "$18"
+        ],
+        [
+          "Payback",
+          "6.8 yrs"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor Logistics",
+      "loc": "Port district warehouse",
+      "size": "840 kW rooftop",
+      "work": "Commercial rooftop · 2024",
+      "badge": "840 kW ROOFTOP ARRAY",
+      "cat": "biz",
+      "photos": [
+        "/assets/projects/port-warehouse.jpg",
+        "/assets/projects/farm-sunrise.jpg",
+        "/assets/projects/field-panels.jpg"
+      ],
+      "features": [
+        "1,950 commercial panels",
+        "Demand-charge reduction",
+        "Zero business downtime",
+        "Remote fleet monitoring",
+        "Built in 9 weeks"
+      ],
+      "facts": [
+        [
+          "Yearly output",
+          "1.1 GWh"
+        ],
+        [
+          "Demand cut",
+          "41%"
+        ],
+        [
+          "Payback",
+          "4.6 yrs"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "maple",
+      "name": "Maple Street Home",
+      "loc": "Maple Street, Denver",
+      "size": "8.2 kW + EV charger",
+      "work": "Solar + EV charging · 2025",
+      "badge": "8.2 kW SOLAR | EV CHARGER",
+      "cat": "home",
+      "photos": [
+        "/assets/projects/modern-front.jpg",
+        "/assets/projects/pool-sunset.jpg",
+        "/assets/projects/villa-aerial.jpg"
+      ],
+      "features": [
+        "20 all-black panels",
+        "11 kW smart EV charger",
+        "Charges car on solar first",
+        "App scheduling",
+        "Installed in one day"
+      ],
+      "facts": [
+        [
+          "Bill before",
+          "$185"
+        ],
+        [
+          "Fuel saved",
+          "$1.4k/yr"
+        ],
+        [
+          "Payback",
+          "7.1 yrs"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "greenfield",
+      "name": "Greenfield Farm Co-op",
+      "loc": "Greenfield Valley",
+      "size": "1.2 MW ground mount",
+      "work": "Ground-mount array · 2024",
+      "badge": "1.2 MW GROUND MOUNT",
+      "cat": "biz",
+      "photos": [
+        "/assets/projects/farm-sunrise.jpg",
+        "/assets/projects/farm-aerial.jpg",
+        "/assets/projects/field-panels.jpg"
+      ],
+      "features": [
+        "Single-axis sun tracking",
+        "Powers 14 farms and a mill",
+        "Sheep grazing under panels",
+        "Grid export agreement",
+        "Built in 14 weeks"
+      ],
+      "facts": [
+        [
+          "Yearly output",
+          "2.0 GWh"
+        ],
+        [
+          "Homes equal",
+          "180"
+        ],
+        [
+          "CO₂ / yr",
+          "780 t"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "sunridge",
+      "name": "Sunridge Villa",
+      "loc": "Scottsdale, Arizona",
+      "size": "15 kW + pool heating",
+      "work": "Residential + pool heating · 2025",
+      "badge": "15 kW SOLAR | POOL HEAT PUMP",
+      "cat": "home",
+      "photos": [
+        "/assets/projects/pool-sunset.jpg",
+        "/assets/projects/beach-villa.jpg",
+        "/assets/projects/pond-house.jpg"
+      ],
+      "features": [
+        "36 all-black panels",
+        "Solar-run pool heat pump",
+        "Two home batteries",
+        "Smart app monitoring",
+        "Installed in two days"
+      ],
+      "facts": [
+        [
+          "Bill before",
+          "$420"
+        ],
+        [
+          "Bill now",
+          "$31"
+        ],
+        [
+          "Payback",
+          "6.2 yrs"
+        ]
+      ],
+      "show": true
+    },
+    {
+      "id": "oakpark",
+      "name": "Oak Park Family Home",
+      "loc": "Portland, Oregon",
+      "size": "9.6 kW + EV charger",
+      "work": "Solar + EV charging · 2025",
+      "badge": "9.6 kW SOLAR | EV CHARGER",
+      "cat": "home",
+      "photos": [
+        "/assets/projects/garden-home.jpg",
+        "/assets/projects/villa-aerial.jpg",
+        "/assets/projects/trees-aerial.jpg"
+      ],
+      "features": [
+        "24 Tier 1 panels",
+        "7 kW home EV charger",
+        "Car charges from the roof",
+        "Battery-ready wiring",
+        "Installed in one day"
+      ],
+      "facts": [
+        [
+          "Bill before",
+          "$198"
+        ],
+        [
+          "Bill now",
+          "$22"
+        ],
+        [
+          "Payback",
+          "7.0 yrs"
+        ]
+      ],
+      "show": true
+    }
+  ],
+  "products": [
+    {
+      "id": "panels",
+      "name": "Solar panels",
+      "kind": "panel",
+      "price": "",
+      "photo": "/assets/products/solar-panel.jpg",
+      "show": true
+    },
+    {
+      "id": "inverters",
+      "name": "Hybrid inverters",
+      "kind": "inverter",
+      "price": "",
+      "photo": "/assets/products/inverter.jpg",
+      "show": true
+    },
+    {
+      "id": "batteries",
+      "name": "Lithium batteries",
+      "kind": "battery",
+      "price": "",
+      "photo": "/assets/products/battery.jpg",
+      "show": true
+    },
+    {
+      "id": "combiners",
+      "name": "PV combiner boxes",
+      "kind": "combiner",
+      "price": "",
+      "photo": "/assets/products/combiner-box.jpg",
+      "show": true
+    },
+    {
+      "id": "mounting",
+      "name": "Mounting kits",
+      "kind": "mount",
+      "price": "",
+      "photo": "/assets/products/mounting-kit.jpg",
+      "show": true
+    },
+    {
+      "id": "lights",
+      "name": "Solar street lights",
+      "kind": "light",
+      "price": "",
+      "photo": "/assets/products/street-light.jpg",
+      "show": true
+    }
+  ],
+  "plans": [
+    {
+      "id": "essential",
+      "name": "Essential",
+      "desc": "For smaller homes and lower bills.",
+      "buy": "Rs. 3,510,500",
+      "buyNote": "from, installed",
+      "month": "Rs. 26,250",
+      "monthNote": "/ month, 20 yrs",
+      "button": "Choose Essential",
+      "features": [
+        "5 kW system, 12 panels",
+        "String inverter",
+        "App monitoring",
+        "25-year panel warranty"
+      ]
+    },
+    {
+      "id": "homeplus",
+      "name": "Home Plus",
+      "desc": "Solar with battery backup for outages.",
+      "buy": "Rs. 7,227,500",
+      "buyNote": "from, installed",
+      "month": "Rs. 52,800",
+      "monthNote": "/ month, 20 yrs",
+      "button": "Choose Home Plus",
+      "features": [
+        "8.5 kW system, 20 panels",
+        "13.5 kWh home battery",
+        "Micro-inverters",
+        "Backup for essential circuits",
+        "25-year full warranty"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "desc": "Commercial roofs and ground arrays.",
+      "buy": "Custom",
+      "buyNote": "per-watt quote",
+      "month": "PPA",
+      "monthNote": "pay per kWh, $0 upfront",
+      "button": "Request a proposal",
+      "features": [
+        "30 kW – 2 MW",
+        "Energy audit included",
+        "Demand-charge reduction",
+        "Dedicated project manager"
+      ]
+    }
+  ],
+  "contact": {
+    "name": "Ram Green Energy (Pvt) Ltd",
+    "phone": "+94 70 500 5200",
+    "whatsapp": "+94 70 500 5200",
+    "email": "ramgreenenergy@gmail.com",
+    "street": "No. 135 B, Inner Harbour Road, Orrs Hill",
+    "city": "Trincomalee, Sri Lanka",
+    "hours": "Mon to Sat, 9am to 6pm"
+  },
+  "actions": [
+    {
+      "id": "whatsapp",
+      "type": "whatsapp",
+      "label": "WhatsApp",
+      "url": "",
+      "show": true
+    },
+    {
+      "id": "call",
+      "type": "call",
+      "label": "Call",
+      "url": "",
+      "show": true
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Email",
+      "url": "",
+      "show": true
+    },
+    {
+      "id": "directions",
+      "type": "directions",
+      "label": "Directions",
+      "url": "",
+      "show": true
+    },
+    {
+      "id": "save",
+      "type": "save",
+      "label": "Save contact",
+      "url": "",
+      "show": true
+    }
+  ]
+}

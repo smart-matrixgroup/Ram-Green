@@ -1,13 +1,23 @@
 // Trust strip with counting numbers.
+import { useContent } from "../content/index.js";
+import { heading } from "../content/Editable.jsx";
+
 export default function Trust() {
+  const content = useContent();
   return (
     <>
       <section className="trust">
         <div className="wrap trust-row">
-          <div data-reveal="up"><strong data-count="7200" data-suffix="+">7,200+</strong><span>Rooftops powered</span></div>
-          <div data-reveal="up" style={{ "--rd": ".1s" }}><strong data-count="96" data-suffix=" MW">96 MW</strong><span>Capacity installed</span></div>
-          <div data-reveal="up" style={{ "--rd": ".2s" }}><strong data-count="25" data-suffix=" yr">25 yr</strong><span>Performance warranty</span></div>
-          <div data-reveal="up" style={{ "--rd": ".3s" }}><strong data-count="58" data-suffix="k t">58k t</strong><span>CO₂ avoided each year</span></div>
+          {[1, 2, 3, 4].map((n) => {
+            const value = content.texts[`stat${n}`];
+            const [, count, suffix] = value.match(/^(\d[\d,]*)(.*)$/) || []; // "7,200+" counts up to 7,200
+            return (
+              <div key={n} data-reveal="up" style={n > 1 ? { "--rd": `.${n - 1}s` } : undefined}>
+                <strong data-count={count?.replace(/,/g, "")} data-suffix={count && suffix} {...heading(content, `stat${n}`)}>{value}</strong>
+                <span {...heading(content, `stat${n}Text`)}>{content.texts[`stat${n}Text`]}</span>
+              </div>
+            );
+          })}
         </div>
       </section>
     </>

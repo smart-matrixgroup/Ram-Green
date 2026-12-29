@@ -39,6 +39,9 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // the admin and its preview always come fresh, and are never saved as the offline home page
+  if (url.pathname.startsWith(BASE + "sm-admin") || url.searchParams.has("sm-preview")) return;
+
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => {
       if (res.ok) caches.open(SHELL).then((c) => c.put(BASE, res.clone()));

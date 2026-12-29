@@ -1,6 +1,8 @@
 // All page interactions (scroll effects, side rail, carousels, calculator, map, form).
 // Ported from the static site: it works on the rendered DOM, so call initSite() once after the page mounts.
 import { connectGoogleReviews } from "./google.js";
+import { asset, getContent } from "../content/index.js";
+import { showDetail } from "../content/detail.js";
 
 export function initSite() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -114,19 +116,19 @@ export function initSite() {
   /* ---------- hero: click the "7K+" card and the next photo opens out in a circle from the card ---------- */
   const bandStage = $("#bandStage"), pinZone = $("#pinZone"), thumb = $("#bgThumb");
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
-  const HERO_PHOTOS = ["/assets/hero.png", "/assets/services/residential.jpg", "/assets/services/commercial.jpg"];
+  const heroPhotos = () => getContent().banner.photos;
   const heroBg = $(".hero-bg"), bgSwitch = $("#bgSwitch");
   let heroIdx = 0, turning = false;
-  const urlOf = (i) => `url("${HERO_PHOTOS[i]}")`;
-  const showThumb = () => thumb && thumb.style.setProperty("--thumb", urlOf((heroIdx + 1) % HERO_PHOTOS.length));
+  const urlOf = (i) => `url("${asset(heroPhotos()[i])}")`;
+  const showThumb = () => thumb && thumb.style.setProperty("--thumb", urlOf((heroIdx + 1) % heroPhotos().length));
   heroBg.style.setProperty("--bg", urlOf(0));
   pinZone.dataset.photo = 0;
   showThumb();
   // load the photos in the background so each change is instant
-  addEventListener("load", () => HERO_PHOTOS.slice(1).forEach((src) => { const im = new Image(); im.src = src; }), { once: true });
+  addEventListener("load", () => heroPhotos().slice(1).forEach((src) => { const im = new Image(); im.src = asset(src); }), { once: true });
   bgSwitch.addEventListener("click", () => {
-    if (turning) return;
-    heroIdx = (heroIdx + 1) % HERO_PHOTOS.length;
+    if (turning || heroPhotos().length < 2) return;
+    heroIdx = (heroIdx + 1) % heroPhotos().length;
     pinZone.dataset.photo = heroIdx;
     if (reduce) { heroBg.style.setProperty("--bg", urlOf(heroIdx)); showThumb(); return; }
     turning = true;
@@ -180,48 +182,11 @@ export function initSite() {
   }
 
   /* ---------- services: side panel with details ---------- */
-  const SERVICES = {
-    survey: {
-      title: "Site survey & design", sub: "Free · about 1 hour on site", img: "/assets/services/survey.jpg",
-      facts: [["Timeline", "3–5 days"], ["Cost", "Free"], ["You get", "Full proposal"]],
-      list: ["Drone scan of your roof and shading", "Review of 12 months of power bills", "3D panel layout and output forecast", "Fixed price with savings and payback"],
-      steps: [["Book a visit", "Pick a time that suits you", "Day 1"], ["Roof scan", "Engineer measures roof and wiring", "Day 2"], ["Your design", "Layout, price and savings sent by email", "Day 5"]]
-    },
-    install: {
-      title: "Panel installation", sub: "Certified crews · permits included", img: "/assets/services/install.jpg",
-      facts: [["Install time", "1 day"], ["Warranty", "25 years"], ["From", "$11,900"]],
-      list: ["Tier 1 panels and micro-inverters", "All permits and grid connection handled", "Roof protection and full clean-up", "App set-up before the crew leaves"],
-      steps: [["Permits", "We file with your council and utility", "Week 1–3"], ["Install day", "Panels, inverter and wiring fitted", "Week 4"], ["Switch on", "Utility inspection, then power on", "Week 5–6"]]
-    },
-    battery: {
-      title: "Battery & EV charging", sub: "Backup power · smart car charging", img: "/assets/services/battery-ev.jpg",
-      facts: [["Storage", "10–27 kWh"], ["Backup", "Whole home"], ["From", "$9,800"]],
-      list: ["Home battery keeps lights on in outages", "Uses stored sun after dark", "Smart EV charger runs on solar first", "Add to an existing system any time"],
-      steps: [["Usage check", "We size storage to your evenings", "Day 1"], ["Fit battery & charger", "Half-day install, no roof work", "Week 2"], ["Smart schedule", "App sets charge times automatically", "Week 2"]]
-    },
-    care: {
-      title: "Monitoring & care", sub: "Included for 25 years", img: "/assets/services/monitoring.jpg",
-      facts: [["Monitoring", "24/7"], ["Response", "48 hours"], ["Cleaning", "Yearly"]],
-      list: ["Live output and savings in the app", "Alerts before you notice a fault", "Yearly panel clean and health check", "Repairs covered under warranty"],
-      steps: [["Live tracking", "Watch output every minute", "Always"], ["Health check", "Engineer inspects and cleans panels", "Yearly"], ["Fast repair", "Technician on site within 48 hours", "If needed"]]
-    }
-  };
-  const ICONS = {}; // reuse the icon from each box
-  $$(".svc-view").forEach((b) => { ICONS[b.dataset.svc] = b.closest(".svc-box").querySelector(".svc-ic").innerHTML; });
-
   const drawer = $("#drawer"), backdrop = $("#drawerBackdrop"), dBody = $("#drawerBody");
   let lastFocus = null;
   function openDrawer(id) {
-    const s = SERVICES[id];
-    if (!s) return;
-    $("#drawerTitle").textContent = s.title;
-    dBody.innerHTML = `
-      <div class="d-who"><span class="svc-ic">${ICONS[id]}</span><div><strong>${s.title}</strong><span>${s.sub}</span></div></div>
-      <div class="d-img" style="--img:url('${s.img}')"></div>
-      <div class="d-facts">${s.facts.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join("")}</div>
-      <div class="d-card"><h4>What's included</h4><ul class="d-list">${s.list.map((l) => `<li>${l}</li>`).join("")}</ul></div>
-      <p class="d-day">How it works</p>
-      <div class="d-steps">${s.steps.map(([t, p, tag]) => `<div class="d-step"><div><strong>${t}</strong><p>${p}</p></div><span class="d-tag">${tag}</span></div>`).join("")}</div>`;
+    if (!getContent().services.some((s) => s.id === id)) return;
+    showDetail("services", id);
     dBody.scrollTop = 0;
     lastFocus = document.activeElement;
     drawer.hidden = false; backdrop.hidden = false;
@@ -233,12 +198,12 @@ export function initSite() {
     drawer.classList.remove("open"); backdrop.classList.remove("open");
     document.body.classList.remove("drawer-lock");
     setTimeout(() => { drawer.hidden = true; backdrop.hidden = true; }, reduce ? 0 : 500);
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus && document.hasFocus()) lastFocus.focus();
   }
-  $$(".svc-view").forEach((b) => b.addEventListener("click", () => openDrawer(b.dataset.svc)));
-  $$(".svc-box").forEach((card) => card.addEventListener("click", (e) => {
-    if (!e.target.closest(".svc-view")) card.querySelector(".svc-view").click();
-  }));
+  $("#services").addEventListener("click", (e) => {
+    const card = e.target.closest(".svc-box");
+    if (card) openDrawer(card.dataset.svcCard);
+  });
   $("#drawerClose").addEventListener("click", closeDrawer);
   $("#drawerCancel").addEventListener("click", closeDrawer);
   $("#drawerBook").addEventListener("click", closeDrawer);
@@ -254,72 +219,11 @@ export function initSite() {
   });
 
   /* ---------- projects: photo splits open, details card appears ---------- */
-  const PROJECTS = {
-    lakeview: {
-      first: "Lakeview", rest: "Residence", type: "Residential install · 2025", loc: "Austin, Texas",
-      badge: "12.4 kW SOLAR | 13.5 kWh BATTERY", img: "/assets/projects/waterfront.jpg",
-      film: ["/assets/projects/waterfront.jpg", "/assets/projects/pond-house.jpg", "/assets/projects/trees-aerial.jpg"],
-      checks: ["30 Tier 1 black panels", "Micro-inverter on every panel", "Whole-home battery backup", "Smart app monitoring", "Installed in one day"],
-      stats: [["Bill before", "$240"], ["Bill now", "$18"], ["Payback", "6.8 yrs"]]
-    },
-    harbor: {
-      first: "Harbor", rest: "Logistics", type: "Commercial rooftop · 2024", loc: "Port district warehouse",
-      badge: "840 kW ROOFTOP ARRAY", img: "/assets/projects/port-warehouse.jpg",
-      film: ["/assets/projects/port-warehouse.jpg", "/assets/projects/farm-sunrise.jpg", "/assets/projects/field-panels.jpg"],
-      checks: ["1,950 commercial panels", "Demand-charge reduction", "Zero business downtime", "Remote fleet monitoring", "Built in 9 weeks"],
-      stats: [["Yearly output", "1.1 GWh"], ["Demand cut", "41%"], ["Payback", "4.6 yrs"]]
-    },
-    maple: {
-      first: "Maple", rest: "Street Home", type: "Solar + EV charging · 2025", loc: "Maple Street, Denver",
-      badge: "8.2 kW SOLAR | EV CHARGER", img: "/assets/projects/modern-front.jpg",
-      film: ["/assets/projects/modern-front.jpg", "/assets/projects/pool-sunset.jpg", "/assets/projects/villa-aerial.jpg"],
-      checks: ["20 all-black panels", "11 kW smart EV charger", "Charges car on solar first", "App scheduling", "Installed in one day"],
-      stats: [["Bill before", "$185"], ["Fuel saved", "$1.4k/yr"], ["Payback", "7.1 yrs"]]
-    },
-    greenfield: {
-      first: "Greenfield", rest: "Farm Co-op", type: "Ground-mount array · 2024", loc: "Greenfield Valley",
-      badge: "1.2 MW GROUND MOUNT", img: "/assets/projects/farm-sunrise.jpg",
-      film: ["/assets/projects/farm-sunrise.jpg", "/assets/projects/farm-aerial.jpg", "/assets/projects/field-panels.jpg"],
-      checks: ["Single-axis sun tracking", "Powers 14 farms and a mill", "Sheep grazing under panels", "Grid export agreement", "Built in 14 weeks"],
-      stats: [["Yearly output", "2.0 GWh"], ["Homes equal", "180"], ["CO₂ / yr", "780 t"]]
-    },
-    sunridge: {
-      first: "Sunridge", rest: "Villa", type: "Residential + pool heating · 2025", loc: "Scottsdale, Arizona",
-      badge: "15 kW SOLAR | POOL HEAT PUMP", img: "/assets/projects/pool-sunset.jpg",
-      film: ["/assets/projects/pool-sunset.jpg", "/assets/projects/beach-villa.jpg", "/assets/projects/pond-house.jpg"],
-      checks: ["36 all-black panels", "Solar-run pool heat pump", "Two home batteries", "Smart app monitoring", "Installed in two days"],
-      stats: [["Bill before", "$420"], ["Bill now", "$31"], ["Payback", "6.2 yrs"]]
-    },
-    oakpark: {
-      first: "Oak Park", rest: "Family Home", type: "Solar + EV charging · 2025", loc: "Portland, Oregon",
-      badge: "9.6 kW SOLAR | EV CHARGER", img: "/assets/projects/garden-home.jpg",
-      film: ["/assets/projects/garden-home.jpg", "/assets/projects/villa-aerial.jpg", "/assets/projects/trees-aerial.jpg"],
-      checks: ["24 Tier 1 panels", "7 kW home EV charger", "Car charges from the roof", "Battery-ready wiring", "Installed in one day"],
-      stats: [["Bill before", "$198"], ["Bill now", "$22"], ["Payback", "7.0 yrs"]]
-    }
-  };
-  const spread = $("#spread"), spCard = $("#spCard");
+  const spread = $("#spread");
   let spTimer, spLast = null;
   function openProject(id) {
-    const p = PROJECTS[id];
-    if (!p) return;
-    const img = `url('${p.img}')`;
-    $("#spreadBg").style.setProperty("--img", img);
-    $$(".sp-half i", spread).forEach((el) => el.style.setProperty("--img", img));
-    spCard.innerHTML = `
-      <div class="sp-l">
-        <p class="sp-script">${p.first}<small>${p.rest}</small></p>
-        <span class="sp-badge">${p.badge}</span>
-        <p class="sp-loc"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${p.loc}</p>
-        <div class="sp-film">${p.film.map((f) => `<span style="--img:url('${f}')"></span>`).join("")}</div>
-      </div>
-      <div class="sp-r">
-        <h3 id="spTitle">${p.first} ${p.rest}</h3>
-        <span class="sp-role">${p.type}</span>
-        <ul class="sp-checks">${p.checks.map((c) => `<li>${c}</li>`).join("")}</ul>
-        <div class="sp-stats">${p.stats.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join("")}</div>
-        <a href="#quote" class="btn btn-navy" id="spBook">Get a system like this <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>`;
+    if (!getContent().projects.some((p) => p.id === id)) return;
+    showDetail("projects", id);
     spLast = document.activeElement;
     spread.hidden = false;
     document.body.classList.add("drawer-lock");
@@ -328,7 +232,6 @@ export function initSite() {
     // show the whole photo first, then split it open
     spTimer = setTimeout(() => spread.classList.add("split"), reduce ? 0 : 550);
     $("#spClose").focus();
-    $("#spBook").addEventListener("click", closeProject);
   }
   function closeProject() {
     if (spread.hidden) return;
@@ -338,8 +241,9 @@ export function initSite() {
       spread.classList.remove("open");
       spTimer = setTimeout(() => { spread.hidden = true; document.body.classList.remove("drawer-lock"); }, reduce ? 0 : 450);
     }, reduce ? 0 : 500);
-    if (spLast) spLast.focus();
+    if (spLast && document.hasFocus()) spLast.focus();
   }
+  $("#spCard").addEventListener("click", (e) => { if (e.target.closest("#spBook")) closeProject(); });
   $("#spClose").addEventListener("click", closeProject);
   $("#spreadBg").addEventListener("click", closeProject);
   document.addEventListener("keydown", (e) => {
@@ -412,10 +316,11 @@ export function initSite() {
   calc();
 
   /* ---------- projects: 3D card flow (hover / swipe to browse, click to open) ---------- */
-  const pfStage = $("#pfStage"), pfCards = $$(".pf-card", pfStage);
-  const PN = pfCards.length;
+  const pfStage = $("#pfStage");
+  let pfCards = $$(".pf-card", pfStage), PN = pfCards.length;
   let pfCur = 0, pfLock = 0;
   function pfGo(i) {
+    if (!PN) return;
     pfCur = (i + PN) % PN;
     pfCards.forEach((c, k) => {
       let d = k - pfCur;
@@ -427,16 +332,19 @@ export function initSite() {
     const cap = $(".pf-caption");
     cap.classList.remove("swap"); void cap.offsetWidth; cap.classList.add("swap");
     $("#pfName").textContent = c.dataset.name;
-    $("#pfMeta").textContent = c.dataset.meta;
+    $("#pfLoc").textContent = c.dataset.loc;
+    $("#pfSize").textContent = c.dataset.size;
+    $("#pfDot").hidden = !c.dataset.size;
+    $("#pfCap").dataset.sm = `projects:${c.dataset.id}`;
     pfLock = performance.now() + 900;
   }
   const pfStep = (dir) => { if (performance.now() >= pfLock) pfGo(pfCur + dir); };
   // click a side card: it slides to the middle. Click the middle card: it opens.
-  pfCards.forEach((c, k) => {
-    c.addEventListener("click", () => {
-      if (k !== pfCur) { pfGo(k); return; }
-      openProject(c.querySelector(".proj-open").dataset.project);
-    });
+  pfStage.addEventListener("click", (e) => {
+    const k = pfCards.indexOf(e.target.closest(".pf-card"));
+    if (k < 0) return;
+    if (k !== pfCur) { pfGo(k); return; }
+    openProject(pfCards[k].dataset.id);
   });
   // two-finger swipe on a touchpad / shift+wheel
   let pfAcc = 0;
@@ -458,11 +366,26 @@ export function initSite() {
   pfStage.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); pfGo(pfCur + 1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); pfGo(pfCur - 1); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(pfCards[pfCur].querySelector(".proj-open").dataset.project); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(pfCards[pfCur].dataset.id); }
   });
   $("#pfPrev").addEventListener("click", () => pfGo(pfCur - 1));
   $("#pfNext").addEventListener("click", () => pfGo(pfCur + 1));
   pfGo(0);
+
+  /* ---------- admin preview only (sent by previewMode.js): follow the owner's changes ---------- */
+  addEventListener("rg:content", () => {
+    pfCards = $$(".pf-card", pfStage); PN = pfCards.length;
+    pfGo(Math.min(pfCur, PN - 1));
+    if (!turning) { heroIdx = Math.min(heroIdx, heroPhotos().length - 1); heroBg.style.setProperty("--bg", urlOf(heroIdx)); showThumb(); }
+  });
+  addEventListener("rg:show", (e) => {
+    const { part, id, details } = e.detail;
+    if (!drawer.hidden && part !== "services") closeDrawer(); else if (!drawer.hidden && id) showDetail("services", id);
+    if (!spread.hidden && part !== "projects") closeProject(); else if (!spread.hidden && id) showDetail("projects", id);
+    const k = pfCards.findIndex((c) => part === "projects" && c.dataset.id === id);
+    if (k >= 0 && k !== pfCur) pfGo(k);
+    if (details) (part === "projects" ? openProject : openDrawer)(id);
+  });
 
   /* ---------- project filter: jump to the first match, fade the rest ---------- */
   $$(".f-btn").forEach((btn) => {
@@ -537,7 +460,7 @@ export function initSite() {
   }, { threshold: 0.4 }).observe(stage);
   go(0);
 
-  /* ---------- contact: map pin drops in, map slides to the side, real links ---------- */
+  /* ---------- contact: map pin drops in, map slides to the side ---------- */
   const ct = $("#quote");
   if (ct && ct.classList.contains("contact")) {
     const C = ct.dataset;
@@ -545,23 +468,8 @@ export function initSite() {
     const q = encodeURIComponent(C.map || full);
     $("#ctFrame").src = "https://www.google.com/maps?q=" + q + "&z=15&output=embed";
     const mapLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.name + " " + full);
-    const dirLink = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(full);
     $("#ctTagAddr").textContent = C.city;
     $("#ctTag").href = mapLink;
-    $("#ctWa").href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent("Hi Ram Green, I'd like a solar proposal.");
-    $("#ctCall").href = "tel:" + C.phone;
-    $("#ctMail").href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Solar proposal");
-    $("#ctDir").href = dirLink;
-    $("#ctSave").addEventListener("click", () => {
-      const vcard = ["BEGIN:VCARD", "VERSION:3.0", "FN:" + C.name, "ORG:" + C.name,
-        "TEL;TYPE=WORK,VOICE:" + C.phone, "EMAIL;TYPE=WORK:" + C.email,
-        "ADR;TYPE=WORK:;;" + C.street + ";" + C.city + ";;;", "URL:" + location.origin, "END:VCARD"].join("\r\n");
-      const url = URL.createObjectURL(new Blob([vcard], { type: "text/vcard" }));
-      const a = document.createElement("a"); a.href = url; a.download = "Ram-Green.vcf";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-
     // pin drops each time the map comes into view
     const ctMap = $("#ctMap");
     new IntersectionObserver(([en]) => ctMap.classList.toggle("pin-in", en.isIntersecting), { threshold: 0.45 }).observe(ctMap);

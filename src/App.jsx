@@ -18,6 +18,7 @@ import SolarCost from "./components/SolarCost.jsx";
 import SeasonalEffects from "./components/SeasonalEffects.jsx";
 import { initSite } from "./lib/site.js";
 import { backClosesPanels } from "./lib/appMode.js";
+import { previewing, startPreview } from "./lib/previewMode.js";
 
 export default function App() {
   const started = useRef(false);
@@ -27,12 +28,13 @@ export default function App() {
     if (started.current) return;
     started.current = true;
     initSite();
-    backClosesPanels();
+    if (!previewing) backClosesPanels();
+    startPreview();
   }, []);
 
   return (
     <>
-      <Loader />
+      {!previewing && <Loader />}
       <div className="scroll-progress" aria-hidden="true"><span id="progress"></span></div>
       <SideRail />
       <main>
@@ -53,7 +55,7 @@ export default function App() {
       <Overlays />
       <MobileTabBar />
       <SolarCost />
-      <SeasonalEffects />
+      {!previewing && <SeasonalEffects />}
     </>
   );
 }

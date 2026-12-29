@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { adminOnThisComputer } from "./worker/dev.js";
 
 // Normal builds serve the site from "/". For GitHub Pages it lives under /Ram-Green/:
 //   npm run build:pages   (vite build --mode pages)
@@ -23,7 +24,9 @@ export default defineConfig(({ mode }) => {
   const base = mode === "pages" ? PAGES_BASE : "/";
   return {
     base,
-    plugins: [prefixPublicPaths(base), react()],
+    plugins: [prefixPublicPaths(base), react(), adminOnThisComputer()],
+    // two pages: the website and the admin (/sm-admin/)
+    build: { rollupOptions: { input: ["index.html", "sm-admin/index.html"] } },
     server: { proxy },
     preview: { proxy },
   };
